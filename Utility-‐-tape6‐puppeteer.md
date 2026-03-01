@@ -32,7 +32,10 @@ If the server is not reachable, the runner prints instructions on how to start i
 
 # Implementation details
 
-`tape6-puppeteer` runs under Node by default. For Bun or Deno, use `--self` to get the script path:
+`tape6-puppeteer` is the main entry point. It detects the runtime and delegates to `tape6-puppeteer-node` internally.
+If needed, `tape6-puppeteer-node` can be invoked directly to run on Node without the dispatcher.
+
+For Bun or Deno, use `--self` to get the script path:
 
 ```jsonc
 {
