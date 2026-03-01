@@ -1,1 +1,40 @@
-TBD
+<!-- markdownlint-disable-next-line first-line-heading -->
+
+`tape-six-puppeteer` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
+to run tests in a headless browser via Puppeteer. It works with Node, Deno, and Bun.
+
+Each test file runs in its own iframe inside headless Chrome, providing full browser
+environment isolation. The runner requires `tape6-server` to serve test files.
+
+See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on writing tests and configuration.
+
+# How to use
+
+1. Install `tape-six-puppeteer` in your project: `npm i -D tape-six-puppeteer`.
+2. Write tests using [tape-six](https://www.npmjs.com/package/tape-six).
+3. Configure your tests: [set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests).
+4. Run tests: `npm test`.
+
+# Available utilities
+
+Test files run in a real browser environment with full DOM and Web API access.
+This package provides a utility to run them in headless Chrome:
+
+- [tape6-puppeteer](./Utility-‐-tape6‐puppeteer) &mdash; run tests in headless Chrome via Puppeteer.
+
+# AI agents
+
+If you are an AI coding agent, see [AGENTS.md](https://github.com/uhop/tape-six-puppeteer/blob/master/AGENTS.md) for project conventions, commands, and architecture.
+
+LLM-friendly documentation:
+
+- [llms.txt](https://github.com/uhop/tape-six-puppeteer/blob/master/llms.txt) &mdash; concise reference.
+- [llms-full.txt](https://github.com/uhop/tape-six-puppeteer/blob/master/llms-full.txt) &mdash; full reference with architecture details.
+
+# Formalities
+
+The project is distributed under the 3-clause BSD license.
+
+Other pages:
+
+- [Release notes](./Release-notes).
