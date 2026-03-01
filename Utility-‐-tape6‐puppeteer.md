@@ -1,6 +1,6 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-The main utility of the package is `tape6-puppeteer`. It runs test files in a headless browser via Puppeteer, with each test file in its own iframe inside headless Chrome.
+`tape6-puppeteer` runs test files in a headless browser via Puppeteer. Each test file gets its own iframe inside headless Chrome.
 
 # Usage
 
@@ -32,8 +32,7 @@ If the server is not reachable, the runner prints instructions on how to start i
 
 # Implementation details
 
-By default, `tape6-puppeteer` runs under Node. To use it with Bun or Deno, use the `--self` flag
-to get the script path:
+`tape6-puppeteer` runs under Node by default. For Bun or Deno, use `--self` to get the script path:
 
 ```jsonc
 {

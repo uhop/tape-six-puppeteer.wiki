@@ -17,8 +17,7 @@ See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on wr
 
 # Available utilities
 
-Test files run in a real browser environment with full DOM and Web API access.
-This package provides a utility to run them in headless Chrome:
+This package provides one utility:
 
 - [tape6-puppeteer](./Utility-‐-tape6‐puppeteer) &mdash; run tests in headless Chrome via Puppeteer.
 
