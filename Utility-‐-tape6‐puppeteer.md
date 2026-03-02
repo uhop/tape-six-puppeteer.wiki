@@ -23,7 +23,7 @@ Additionally, it supports the following option:
 - `--start-server` &mdash; automatically starts `tape6-server` before running tests.
   - Without this flag, `tape6-server` must already be running.
   - The server URL defaults to `http://localhost:3000` and can be overridden with
-    `TAPE6_SERVER_URL`, or `HOST` and `PORT` environment variables.
+    `--server-url URL` (`-u`), `TAPE6_SERVER_URL`, or `HOST` and `PORT` environment variables.
 
 # Server
 
