@@ -4,8 +4,9 @@
 to run tests in a headless browser via Puppeteer. It works with Node, Deno, and Bun.
 
 Each test file runs in its own browser context — a separate page and iframe with
-isolated cookies and storage — inside headless Chrome, providing full browser
-environment isolation. The runner requires `tape6-server` to serve test files.
+isolated cookies and storage — in a headless engine, providing full browser
+environment isolation. Chromium runs by default; Firefox is available via `--browser`.
+The runner requires `tape6-server` to serve test files.
 
 See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on writing tests and configuration.
 
@@ -20,7 +21,7 @@ See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on wr
 
 This package provides one utility:
 
-- [tape6-puppeteer](./Utility-‐-tape6‐puppeteer) &mdash; run tests in headless Chrome via Puppeteer.
+- [tape6-puppeteer](./Utility-‐-tape6‐puppeteer) &mdash; run tests in a headless browser (Chromium or Firefox) via Puppeteer.
 
 # AI agents
 

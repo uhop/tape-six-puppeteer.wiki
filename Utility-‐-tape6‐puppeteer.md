@@ -1,6 +1,6 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-`tape6-puppeteer` runs test files in a headless browser via Puppeteer. Each test file gets its own browser context (a separate page and iframe, with isolated cookies and storage) inside headless Chrome.
+`tape6-puppeteer` runs test files in a headless browser via Puppeteer. Each test file gets its own browser context (a separate page and iframe, with isolated cookies and storage) in a headless engine — Chromium by default, or Firefox via `--browser`.
 
 # Usage
 
@@ -18,12 +18,39 @@ and accepts the same arguments.
 
 `tape6-puppeteer` supports the same configuration as [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6).
 
-Additionally, it supports the following option:
+Additionally, it supports the following options:
 
 - `--start-server` &mdash; automatically starts `tape6-server` before running tests.
   - Without this flag, `tape6-server` must already be running.
   - The server URL defaults to `http://localhost:3000` and can be overridden with
     `--server-url URL` (`-u`), `TAPE6_SERVER_URL`, or `HOST` and `PORT` environment variables.
+- `--browser <chromium|firefox>` (`-b`) &mdash; the browser engine to run tests in
+  (default `chromium`; env `TAPE6_BROWSER`). See [Choosing a browser engine](#choosing-a-browser-engine).
+
+# Choosing a browser engine
+
+Tests run on Chromium by default. Pick another engine with `--browser` (`-b`) or the `TAPE6_BROWSER`
+environment variable — `chromium` or `firefox`. The CLI flag overrides the environment variable,
+which overrides the default.
+
+```bash
+tape6-puppeteer --start-server --browser firefox --flags FO
+TAPE6_BROWSER=firefox tape6-puppeteer --start-server --flags FO
+```
+
+Only Chromium is fetched on install. Add Firefox on demand (a run that requests a missing engine
+fails with an installation hint rather than reporting a false pass):
+
+```bash
+npx puppeteer browsers install firefox   # or: npm run browser:all
+```
+
+The per-context model, iframe injection, and the control channel are identical across both engines —
+only the launched browser differs. The user-facing `chromium` maps to Puppeteer's `chrome` product;
+Firefox is driven over WebDriver BiDi. `--no-sandbox` is applied to Chromium only.
+
+> For WebKit, use the sibling runner [tape-six-playwright](https://github.com/uhop/tape-six-playwright);
+> Puppeteer drives only Chromium and Firefox.
 
 # Server
 
@@ -57,7 +84,7 @@ npm run test:deno
 
 ## Test environment
 
-Tests run in a real browser (headless Chrome) managed by [Puppeteer](https://www.npmjs.com/package/puppeteer).
+Tests run in a real browser (Chromium or Firefox) managed by [Puppeteer](https://www.npmjs.com/package/puppeteer).
 Each test file gets its own browser context (page + iframe, with isolated cookies and storage) and full DOM
 and Web API access. For `.js`/`.mjs` files, an importmap is injected from the server. For `.html` files, the
 file is loaded directly as the iframe source.
