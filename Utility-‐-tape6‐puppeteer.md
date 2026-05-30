@@ -1,6 +1,6 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-`tape6-puppeteer` runs test files in a headless browser via Puppeteer. Each test file gets its own iframe inside headless Chrome.
+`tape6-puppeteer` runs test files in a headless browser via Puppeteer. Each test file gets its own browser context (a separate page and iframe, with isolated cookies and storage) inside headless Chrome.
 
 # Usage
 
@@ -58,5 +58,21 @@ npm run test:deno
 ## Test environment
 
 Tests run in a real browser (headless Chrome) managed by [Puppeteer](https://www.npmjs.com/package/puppeteer).
-Each test file gets its own iframe with full DOM and Web API access. For `.js`/`.mjs` files,
-an importmap is injected from the server. For `.html` files, the file is loaded directly as the iframe source.
+Each test file gets its own browser context (page + iframe, with isolated cookies and storage) and full DOM
+and Web API access. For `.js`/`.mjs` files, an importmap is injected from the server. For `.html` files, the
+file is loaded directly as the iframe source.
+
+## Stopping in-flight tests (control channel)
+
+`tape6-puppeteer` implements the provider side of tape-six's worker control channel. When the runner stops a
+worker — fail-once (`O` flag), bail-out, or a per-worker deadline — it first posts a `tape6-terminate` message
+into the test's iframe so the running test unwinds at its next assertion and runs its cleanup hooks. If the test
+doesn't exit within a grace period, the driver force-closes its browser context — a real kill that in-page code
+can't perform on a hung iframe.
+
+Two environment variables tune this:
+
+- `TAPE6_GRACE_TIMEOUT` — ms a worker gets to drain after a terminate before its context is force-closed (default: `5000`).
+- `TAPE6_WORKER_TIMEOUT` — per-worker wall-clock deadline in ms; on expiry the worker is drained then force-killed (default: `0`, disabled).
+
+The cooperative drain requires a `tape-six` that ships the hub control plane; the force-kill backstop works with any version.

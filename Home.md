@@ -3,7 +3,8 @@
 `tape-six-puppeteer` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
 to run tests in a headless browser via Puppeteer. It works with Node, Deno, and Bun.
 
-Each test file runs in its own iframe inside headless Chrome, providing full browser
+Each test file runs in its own browser context — a separate page and iframe with
+isolated cookies and storage — inside headless Chrome, providing full browser
 environment isolation. The runner requires `tape6-server` to serve test files.
 
 See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on writing tests and configuration.
