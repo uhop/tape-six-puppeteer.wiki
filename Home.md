@@ -1,4 +1,12 @@
-<!-- markdownlint-disable-next-line first-line-heading -->
+# Dashboard
+
+[![Node.js CI][node-ci-img]][node-ci-url]
+[![NPM version][npm-img]][npm-url]
+
+[npm-img]: https://img.shields.io/npm/v/tape-six-puppeteer.svg
+[npm-url]: https://npmjs.org/package/tape-six-puppeteer
+[node-ci-img]: https://github.com/uhop/tape-six-puppeteer/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/tape-six-puppeteer/actions/workflows/tests.yml
 
 `tape-six-puppeteer` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
 to run tests in a headless browser via Puppeteer. It works with Node, Deno, and Bun.
@@ -25,12 +33,12 @@ This package provides one utility:
 
 # AI agents
 
-If you are an AI coding agent, see [AGENTS.md](https://github.com/uhop/tape-six-puppeteer/blob/master/AGENTS.md) for project conventions, commands, and architecture.
+If you are an AI coding agent, see [AGENTS.md](https://github.com/uhop/tape-six-puppeteer/blob/main/AGENTS.md) for project conventions, commands, and architecture.
 
 LLM-friendly documentation:
 
-- [llms.txt](https://github.com/uhop/tape-six-puppeteer/blob/master/llms.txt) &mdash; concise reference.
-- [llms-full.txt](https://github.com/uhop/tape-six-puppeteer/blob/master/llms-full.txt) &mdash; full reference with architecture details.
+- [llms.txt](https://github.com/uhop/tape-six-puppeteer/blob/main/llms.txt) &mdash; concise reference.
+- [llms-full.txt](https://github.com/uhop/tape-six-puppeteer/blob/main/llms-full.txt) &mdash; full reference with architecture details.
 
 # Formalities
 
