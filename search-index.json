@@ -1,0 +1,146 @@
+{
+  "v": 1,
+  "site": {
+    "name": "tape-six-puppeteer wiki",
+    "urlTemplate": "https://github.com/uhop/tape-six-puppeteer/wiki/{page}",
+    "fragments": true
+  },
+  "docs": [
+    {
+      "id": 0,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "Dashboard",
+      "anchor": "dashboard",
+      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/tape-six-puppeteer.svg [npm-url]: https://npmjs.org/package/tape-six-puppeteer [node-ci-img]: https://github.com/uhop/tape-six-puppeteer/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/tape-six-puppeteer/actions/workflows/tests.yml tape-six-puppeteer is a helper for tape-six to run tests in a headless browser via Puppeteer. It works with Node, Deno, and Bun. Each test file runs in its own browser context — a separate page and iframe with isolated cookies and storage — in a headless engine, providing full browser environment isolation. Chromium runs by default; Firefox is available via --browser. The runner requires tape6-server to serve test files. See the tape-six wiki for details on writing tests and configuration."
+    },
+    {
+      "id": 1,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "How to use",
+      "anchor": "how-to-use",
+      "text": "Install tape-six-puppeteer in your project: npm i -D tape-six-puppeteer. Write tests using tape-six. Configure your tests: set-up tests. Run tests: npm test."
+    },
+    {
+      "id": 2,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "Search",
+      "anchor": "search",
+      "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
+    },
+    {
+      "id": 3,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "Documentation",
+      "anchor": "documentation",
+      "text": "tape6-puppeteer — the CLI reference: options, environment variables, browser selection, server handshake. Read this to run or script the utility. Release notes — what changed in each version. Writing tests, configuration, flags, and reporters are tape-six topics — see its wiki: set-up tests, Puppeteer environment."
+    },
+    {
+      "id": 4,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "AI agents",
+      "anchor": "ai-agents",
+      "text": "If you are an AI coding agent, see AGENTS.md for project conventions, commands, and architecture. LLM-friendly documentation: llms.txt — concise reference. llms-full.txt — full reference with architecture details."
+    },
+    {
+      "id": 5,
+      "page": "Home",
+      "title": "Dashboard",
+      "heading": "Formalities",
+      "anchor": "formalities",
+      "text": "The project is distributed under the 3-clause BSD license."
+    },
+    {
+      "id": 6,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Release notes",
+      "anchor": "release-notes",
+      "text": "Release notes"
+    },
+    {
+      "id": 7,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.1.0 — 2026-05-30",
+      "anchor": "110--2026-05-30",
+      "text": "Browser-engine selection and the worker control channel — the provider side of tape-six's early-termination protocol, plus a --browser chromium|firefox contract. Browser-engine selection. --browser / -b (env TAPE6BROWSER, precedence CLI > env > default chromium) chooses the engine. supportedBrowsers, exported from src/TestWorker.js, is the single source of truth the CLI validates against. TestWorker.#init() maps the user-facing chromium to Puppeteer's launch product chrome (Chrome for Testing) and drives Firefox over WebDriver BiDi; --no-sandbox is applied to Chromium only. The whole per-context runner — iframe injection, the tape6reporter data plane, the control channel — runs unchanged across both engines. A browser that fails to launch now reports a failing assertion (with an npx puppeteer browsers install hint) so a missing engine exits non-zero instead of a false-pass exit 0. WebKit is Playwright-only — use tape-six-playwright. Worker control channel. TestWorker now implements the provider side of tape-six's worker control channel. Each test runs in its own BrowserContext → Page (full origin/storage isolation) with the test in an iframe inside it. The runner stops a worker through destroyTask(id, reason): done closes the context; failOnce / timeout (abort) first cooperatively drain the running test — posting {type: 'tape6-terminate'} into its iframe so tape-six arms stopTest, fires the abort signal, and the test unwinds at its next assertion while its cleanup hooks run — then, after graceTimeout (TAPE6GRACETIMEOUT, default 5000 ms), force-kill it by closing the context, the Node-side kill an in-page iframe can't perform on itself. Completion is driven by the page close event, never by a reported event, so a force-killed page — which emits nothing — still completes close(id) exactly once. A per-worker wall-clock deadline is available via TAPE6WORKERTIMEOUT (default 0, disabled). Requires tape-six 1.10.0+. The in-iframe tape6-terminate listener the cooperative drain targets ships in tape-six's hub control plane, so the dependency floor moves ^1.7.13 → ^1.10.0. The force-kill backstop is driver-side and works against any version; the cooperative drain needs 1.10.0+ loaded inside the iframe. Verification. Full suite green on both engines — npm test (Chromium) and npm run test:firefox (Firefox / WebDriver BiDi), each 10 tests / 24 asserts. Manual control-channel fixtures under tests/manual/ (not in the default test glob) exercise both halves: hang.mjs (uncooperative) is force-killed at its configured grace, while cooperative.mjs unwinds at the next assertion in 13 ms — well before the kill would fire. prettier clean. Dependency refresh. tape-six ^1.7.13 → ^1.10.0; puppeteer ^24.40.0 → ^25.1.0; prettier (dev) ^3.8.1 → ^3.8.3."
+    },
+    {
+      "id": 8,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Earlier releases",
+      "anchor": "earlier-releases",
+      "text": "The current 1.x series: 1.0.4 Replaced process.exit() with process.exitCode for graceful shutdown. Updated dependencies. 1.0.3 Added --help and --version options. Converted write-tests workflow to a skill. 1.0.2 Updated dependencies. Consolidated workflows. 1.0.1 Renamed bin files from tape-six- to tape6- pattern. 1.0.0 The first official release."
+    },
+    {
+      "id": 9,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "tape6-puppeteer runs test files in a headless browser via Puppeteer. Each test file gets its own browser context (a separate page and iframe, with isolated cookies and storage) in a headless engine — Chromium by default, or Firefox via --browser."
+    },
+    {
+      "id": 10,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "With tests properly configured (see Set-up tests), it can be invoked without arguments: tape6-puppeteer tape6-puppeteer follows the same conventions as tape6 and accepts the same arguments."
+    },
+    {
+      "id": 11,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Configuring tape6-puppeteer",
+      "anchor": "configuring-tape6-puppeteer",
+      "text": "tape6-puppeteer supports the same configuration as tape6. Additionally, it supports the following options: --start-server — automatically starts tape6-server before running tests. Without this flag, tape6-server must already be running. The server URL defaults to http://localhost:3000 and can be overridden with --server-url URL (-u), TAPE6SERVERURL, or HOST and PORT environment variables. --browser (-b) — the browser engine to run tests in (default chromium; env TAPE6BROWSER). See Choosing a browser engine."
+    },
+    {
+      "id": 12,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Choosing a browser engine",
+      "anchor": "choosing-a-browser-engine",
+      "text": "Tests run on Chromium by default. Pick another engine with --browser (-b) or the TAPE6BROWSER environment variable — chromium or firefox. The CLI flag overrides the environment variable, which overrides the default. tape6-puppeteer --start-server --browser firefox --flags FO TAPE6BROWSER=firefox tape6-puppeteer --start-server --flags FO Only Chromium is fetched on install. Add Firefox on demand (a run that requests a missing engine fails with an installation hint rather than reporting a false pass): npx puppeteer browsers install firefox # or: npm run browser:all The per-context model, iframe injection, and the control channel are identical across both engines — only the launched browser differs. The user-facing chromium maps to Puppeteer's chrome product; Firefox is driven over WebDriver BiDi. --no-sandbox is applied to Chromium only. For WebKit, use the sibling runner tape-six-playwright; Puppeteer drives only Chromium and Firefox."
+    },
+    {
+      "id": 13,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Server",
+      "anchor": "server",
+      "text": "tape6-puppeteer requires tape6-server (from tape-six) to serve test files to the browser. If the server is not reachable, the runner prints instructions on how to start it."
+    },
+    {
+      "id": 14,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Implementation details",
+      "anchor": "implementation-details",
+      "text": "tape6-puppeteer is the main entry point. It detects the runtime and delegates to tape6-puppeteer-node internally. If needed, tape6-puppeteer-node can be invoked directly to run on Node without the dispatcher. For Bun or Deno, use --self to get the script path: { \"scripts\": { \"test\": \"tape6-puppeteer --start-server --flags FO\", \"test:bun\": \"bun run tape6-puppeteer --self --start-server --flags FO\", \"test:deno\": \"deno run -A tape6-puppeteer --self --start-server --flags FO\" } } Then test in different environments: npm test npm run test:bun npm run test:deno"
+    },
+    {
+      "id": 15,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Test environment",
+      "anchor": "test-environment",
+      "text": "Tests run in a real browser (Chromium or Firefox) managed by Puppeteer. Each test file gets its own browser context (page + iframe, with isolated cookies and storage) and full DOM and Web API access. For .js/.mjs files, an importmap is injected from the server. For .html files, the file is loaded directly as the iframe source."
+    },
+    {
+      "id": 16,
+      "page": "Utility-‐-tape6‐puppeteer",
+      "title": "Usage",
+      "heading": "Stopping in-flight tests (control channel)",
+      "anchor": "stopping-in-flight-tests-control-channel",
+      "text": "tape6-puppeteer implements the provider side of tape-six's worker control channel. When the runner stops a worker — fail-once (O flag), bail-out, or a per-worker deadline — it first posts a tape6-terminate message into the test's iframe so the running test unwinds at its next assertion and runs its cleanup hooks. If the test doesn't exit within a grace period, the driver force-closes its browser context — a real kill that in-page code can't perform on a hung iframe. Two environment variables tune this: TAPE6GRACETIMEOUT — ms a worker gets to drain after a terminate before its context is force-closed (default: 5000). TAPE6WORKERTIMEOUT — per-worker wall-clock deadline in ms; on expiry the worker is drained then force-killed (default: 0, disabled). The cooperative drain requires a tape-six that ships the hub control plane; the force-kill backstop works with any version."
+    }
+  ]
+}

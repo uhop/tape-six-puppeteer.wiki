@@ -25,11 +25,16 @@ See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on wr
 3. Configure your tests: [set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests).
 4. Run tests: `npm test`.
 
-# Available utilities
+# Search
 
-This package provides one utility:
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/tape-six-puppeteer)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Ftape-six-puppeteer&type=wikis).
 
-- [tape6-puppeteer](./Utility-‐-tape6‐puppeteer) &mdash; run tests in a headless browser (Chromium or Firefox) via Puppeteer.
+# Documentation
+
+- [tape6-puppeteer](Utility-‐-tape6‐puppeteer) &mdash; the CLI reference: options, environment variables, browser selection, server handshake. Read this to run or script the utility.
+- [Release notes](Release-notes) &mdash; what changed in each version.
+
+Writing tests, configuration, flags, and reporters are `tape-six` topics &mdash; see its wiki: [set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests), [Puppeteer environment](https://github.com/uhop/tape-six/wiki/Environment-%E2%80%90-Puppeteer).
 
 # AI agents
 
@@ -43,7 +48,3 @@ LLM-friendly documentation:
 # Formalities
 
 The project is distributed under the 3-clause BSD license.
-
-Other pages:
-
-- [Release notes](./Release-notes).
