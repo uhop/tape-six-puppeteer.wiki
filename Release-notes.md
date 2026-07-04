@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.2.0 — 2026-07-03
+
+HTTP/2 support, multi-engine fan-out, and shipped TypeScript types.
+
+- **HTTP/2 mode.** `--h2` opts into `tape6-server`'s h2 mode (tape-six 1.12+; HTTP/1.1 is still accepted via ALPN). The runner resolves the protocol exactly like the server (`--h2` > `TAPE6_PROTOCOL` > `tape6.server.protocol` config > `h1`), upgrades the server URL to `https:`, and passes `--h2` through to a self-launched server; an explicit `https:` `--server-url` enables TLS handling without the flag. Certificates are handled automatically: the browser launches with `acceptInsecureCerts` — one option covering both Chromium (CDP) and Firefox (WebDriver BiDi) — and the runner's own control requests (`src/controlFetch.js`, new) go through `node:https` with trust scoped to those requests only: `TAPE6_CERT` pinned as CA when set, else the server's cached auto-generated certificate (`node_modules/.cache/tape6/`), else relaxed verification. Never process-wide. The h2 server mode is Node-only, so under Bun/Deno a self-launched h2 server child runs on `node` from `PATH`.
+- **Multi-engine fan-out.** `--browsers <list|all>` (env `TAPE6_BROWSERS`; overrides `--browser`; duplicates deduped) runs the full suite once per engine sequentially — a fresh reporter per engine, so counts and summaries are per-engine — then prints a final `Browsers: chromium PASS, firefox PASS` verdict line and exits non-zero if any engine failed. An engine that fails to launch records FAIL and the remaining engines still run. New `test:all` script; the wiki's [utility page](Utility-‐-tape6‐puppeteer) documents both features.
+- **TypeScript types.** `src/TestWorker.d.ts` is a hand-written sidecar advertised via `// @ts-self-types`, typing `TestWorker`, `TestWorkerOptions`, and `supportedBrowsers` on top of the `EventServer` types tape-six 1.13.0 ships. The `extends`-clause `any`-cast that papered over the untyped base is gone; a new strict `ts-check` script (`tsconfig.json`, `skipLibCheck: false`) verifies the sidecar against upstream types.
+- **Requires `tape-six` 1.13.0+.** The dependency floor moves `^1.12.0` → `^1.13.0` for the shipped `EventServer` types; h2 needs the 1.12+ server, comfortably inside the floor.
+- **Verification.** Full matrix green (10 tests / 24 asserts each): Chromium × Node/Bun/Deno on both h1 and h2, Firefox (WebDriver BiDi) on both, and the fan-out on both. All three control-request trust rungs exercised (pinned `TAPE6_CERT` against an external server, cached certificate, relaxed). Launch-failure fan-out verified (per-engine FAIL, run continues, exit 1), plus the manual control-channel harness (cooperative drain ~30 ms vs force-kill at grace). `prettier`, `ts-check`, and `js-check` clean.
+
 ## 1.1.0 — 2026-05-30
 
 Browser-engine selection and the worker control channel — the provider side of tape-six's early-termination protocol, plus a `--browser chromium|firefox` contract.
