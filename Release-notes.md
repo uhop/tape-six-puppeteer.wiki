@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.2.1 — 2026-07-05
+
+Readiness-probe fix: server checks are now bounded and name their failures.
+
+- **Bounded readiness probes.** Every control request carries a hard 3s deadline, and the server probe distinguishes ok / protocol mismatch / down instead of hanging: a TLS-vs-plaintext mismatch (an h1 server behind an `https:` URL — typical when chaining h1 and h2 runs) is reported explicitly on every exit path. Under `--start-server` the runner waits up to ~4s for the port to free before self-launching and runs a deadline-based readiness loop (15s cap). A chained h1 → h2 run that previously could hang for minutes now completes or fails in seconds.
+- **Shared control-plane client.** The runner's cert-tolerant control requests now come from tape-six itself (`tape-six/utils/controlFetch.js`, hosted upstream since 1.14.0) instead of a local copy — one canonical implementation shared by the sister runners. No behavior change; the trust ladder (`TAPE6_CERT` > cached server certificate > relaxed, always request-scoped) is unchanged.
+- **Requires `tape-six` 1.14.0+.** The dependency floor moves `^1.13.0` → `^1.14.0` for the hosted control-plane client.
+- **Typing upkeep.** tape-six 1.14.0's new `.d.ts` sidecars (`config`, `State`, `test`, `timer`) are absorbed: precise casts on the options-bag reads in the CLI, and `TestWorker`'s constructor now also accepts tape-six's `OutputReporter` (its `State` doesn't structurally satisfy `EventServerReporter` — an upstream typings gap, filed). `ts-check` and `js-check` stay clean.
+- **Verification.** Full matrix green (10 tests / 24 asserts each): Chromium × Node/Bun/Deno on both h1 and h2, Firefox (WebDriver BiDi), chained h1 → h2 runs back-to-back. `prettier`, `ts-check`, and `js-check` clean.
+
 ## 1.2.0 — 2026-07-03
 
 HTTP/2 support, multi-engine fan-out, and shipped TypeScript types.
