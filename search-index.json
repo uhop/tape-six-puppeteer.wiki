@@ -66,12 +66,20 @@
       "id": 7,
       "page": "Release-notes",
       "title": "Release notes",
+      "heading": "1.2.2 — 2026-07-11",
+      "anchor": "122--2026-07-11",
+      "text": "The browser-driver kit adoption: the runner now rides tape-six's shared driver machinery instead of a local copy. Browser-driver kit. tape-six 1.15.0 hoisted the driver-backed browser machinery into core (tape-six/driver/), and this release adopts it — completing for the whole runner what the 1.2.1 controlFetch adoption did for the control plane. src/TestWorker.js shrinks to the four-member Puppeteer adapter (supportedBrowsers, pageErrorEvent, launchBrowser with the chromium → chrome product mapping, the Chromium-only --no-sandbox switch, launch-level acceptInsecureCerts, and the install-remediation hint, newContext via createBrowserContext()), and bin/tape6-puppeteer-node.js becomes a single runDriverCli(...) call — about 600 lines of previously-mirrored code now live in core, so future driver fixes arrive via tape-six updates. No behavior change: options, environment variables, output, and exit codes are identical. Typings simplification. The sidecar is rebuilt on the kit's shipped types: it now just narrows the base's deliberately-any driver handles to Puppeteer's Browser / BrowserContext. The TestWorkerOptions interface and the EventServerReporter | OutputReporter constructor union are gone — tape-six ≥ 1.14.1 typings made both unnecessary. ts-check (strict, skipLibCheck: false) and js-check stay clean. Requires tape-six 1.15.0+. The dependency floor moves ^1.14.0 → ^1.15.0 for the driver kit. Dependency refresh. TypeScript (dev) crosses the major to ^7.0.2; @types/node ^26.1.1, prettier ^3.9.5; lockfile regenerated from scratch. Verification. Full matrix green (10 tests / 24 asserts each): the two-engine fan-out (Chromium, Firefox over WebDriver BiDi), Chromium × Node/Bun/Deno, and an h2 run exercising the adapter's launch-level insecure-certs path. CLI smoke: --help / --version / --self / --info / invalid-engine rejection identical to 1.2.1. prettier, ts-check, and js-check clean."
+    },
+    {
+      "id": 8,
+      "page": "Release-notes",
+      "title": "Release notes",
       "heading": "1.2.1 — 2026-07-05",
       "anchor": "121--2026-07-05",
       "text": "Readiness-probe fix: server checks are now bounded and name their failures. Bounded readiness probes. Every control request carries a hard 3s deadline, and the server probe distinguishes ok / protocol mismatch / down instead of hanging: a TLS-vs-plaintext mismatch (an h1 server behind an https: URL — typical when chaining h1 and h2 runs) is reported explicitly on every exit path. Under --start-server the runner waits up to 4s for the port to free before self-launching and runs a deadline-based readiness loop (15s cap). A chained h1 → h2 run that previously could hang for minutes now completes or fails in seconds. Shared control-plane client. The runner's cert-tolerant control requests now come from tape-six itself (tape-six/utils/controlFetch.js, hosted upstream since 1.14.0) instead of a local copy — one canonical implementation shared by the sister runners. No behavior change; the trust ladder (TAPE6CERT > cached server certificate > relaxed, always request-scoped) is unchanged. Requires tape-six 1.14.0+. The dependency floor moves ^1.13.0 → ^1.14.0 for the hosted control-plane client. Typing upkeep. tape-six 1.14.0's new .d.ts sidecars (config, State, test, timer) are absorbed: precise casts on the options-bag reads in the CLI, and TestWorker's constructor now also accepts tape-six's OutputReporter (its State doesn't structurally satisfy EventServerReporter — an upstream typings gap, filed). ts-check and js-check stay clean. Verification. Full matrix green (10 tests / 24 asserts each): Chromium × Node/Bun/Deno on both h1 and h2, Firefox (WebDriver BiDi), chained h1 → h2 runs back-to-back. prettier, ts-check, and js-check clean."
     },
     {
-      "id": 8,
+      "id": 9,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.2.0 — 2026-07-03",
@@ -79,7 +87,7 @@
       "text": "HTTP/2 support, multi-engine fan-out, and shipped TypeScript types. HTTP/2 mode. --h2 opts into tape6-server's h2 mode (tape-six 1.12+; HTTP/1.1 is still accepted via ALPN). The runner resolves the protocol exactly like the server (--h2 > TAPE6PROTOCOL > tape6.server.protocol config > h1), upgrades the server URL to https:, and passes --h2 through to a self-launched server; an explicit https: --server-url enables TLS handling without the flag. Certificates are handled automatically: the browser launches with acceptInsecureCerts — one option covering both Chromium (CDP) and Firefox (WebDriver BiDi) — and the runner's own control requests (src/controlFetch.js, new) go through node:https with trust scoped to those requests only: TAPE6CERT pinned as CA when set, else the server's cached auto-generated certificate (nodemodules/.cache/tape6/), else relaxed verification. Never process-wide. The h2 server mode is Node-only, so under Bun/Deno a self-launched h2 server child runs on node from PATH. Multi-engine fan-out. --browsers (env TAPE6BROWSERS; overrides --browser; duplicates deduped) runs the full suite once per engine sequentially — a fresh reporter per engine, so counts and summaries are per-engine — then prints a final Browsers: chromium PASS, firefox PASS verdict line and exits non-zero if any engine failed. An engine that fails to launch records FAIL and the remaining engines still run. New test:all script; the wiki's utility page documents both features. TypeScript types. src/TestWorker.d.ts is a hand-written sidecar advertised via // @ts-self-types, typing TestWorker, TestWorkerOptions, and supportedBrowsers on top of the EventServer types tape-six 1.13.0 ships. The extends-clause any-cast that papered over the untyped base is gone; a new strict ts-check script (tsconfig.json, skipLibCheck: false) verifies the sidecar against upstream types. Requires tape-six 1.13.0+. The dependency floor moves ^1.12.0 → ^1.13.0 for the shipped EventServer types; h2 needs the 1.12+ server, comfortably inside the floor. Verification. Full matrix green (10 tests / 24 asserts each): Chromium × Node/Bun/Deno on both h1 and h2, Firefox (WebDriver BiDi) on both, and the fan-out on both. All three control-request trust rungs exercised (pinned TAPE6CERT against an external server, cached certificate, relaxed). Launch-failure fan-out verified (per-engine FAIL, run continues, exit 1), plus the manual control-channel harness (cooperative drain 30 ms vs force-kill at grace). prettier, ts-check, and js-check clean."
     },
     {
-      "id": 9,
+      "id": 10,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.1.0 — 2026-05-30",
@@ -87,7 +95,7 @@
       "text": "Browser-engine selection and the worker control channel — the provider side of tape-six's early-termination protocol, plus a --browser chromium|firefox contract. Browser-engine selection. --browser / -b (env TAPE6BROWSER, precedence CLI > env > default chromium) chooses the engine. supportedBrowsers, exported from src/TestWorker.js, is the single source of truth the CLI validates against. TestWorker.#init() maps the user-facing chromium to Puppeteer's launch product chrome (Chrome for Testing) and drives Firefox over WebDriver BiDi; --no-sandbox is applied to Chromium only. The whole per-context runner — iframe injection, the tape6reporter data plane, the control channel — runs unchanged across both engines. A browser that fails to launch now reports a failing assertion (with an npx puppeteer browsers install hint) so a missing engine exits non-zero instead of a false-pass exit 0. WebKit is Playwright-only — use tape-six-playwright. Worker control channel. TestWorker now implements the provider side of tape-six's worker control channel. Each test runs in its own BrowserContext → Page (full origin/storage isolation) with the test in an iframe inside it. The runner stops a worker through destroyTask(id, reason): done closes the context; failOnce / timeout (abort) first cooperatively drain the running test — posting {type: 'tape6-terminate'} into its iframe so tape-six arms stopTest, fires the abort signal, and the test unwinds at its next assertion while its cleanup hooks run — then, after graceTimeout (TAPE6GRACETIMEOUT, default 5000 ms), force-kill it by closing the context, the Node-side kill an in-page iframe can't perform on itself. Completion is driven by the page close event, never by a reported event, so a force-killed page — which emits nothing — still completes close(id) exactly once. A per-worker wall-clock deadline is available via TAPE6WORKERTIMEOUT (default 0, disabled). Requires tape-six 1.10.0+. The in-iframe tape6-terminate listener the cooperative drain targets ships in tape-six's hub control plane, so the dependency floor moves ^1.7.13 → ^1.10.0. The force-kill backstop is driver-side and works against any version; the cooperative drain needs 1.10.0+ loaded inside the iframe. Verification. Full suite green on both engines — npm test (Chromium) and npm run test:firefox (Firefox / WebDriver BiDi), each 10 tests / 24 asserts. Manual control-channel fixtures under tests/manual/ (not in the default test glob) exercise both halves: hang.mjs (uncooperative) is force-killed at its configured grace, while cooperative.mjs unwinds at the next assertion in 13 ms — well before the kill would fire. prettier clean. Dependency refresh. tape-six ^1.7.13 → ^1.10.0; puppeteer ^24.40.0 → ^25.1.0; prettier (dev) ^3.8.1 → ^3.8.3."
     },
     {
-      "id": 10,
+      "id": 11,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "Earlier releases",
@@ -95,7 +103,7 @@
       "text": "The current 1.x series: 1.0.4 Replaced process.exit() with process.exitCode for graceful shutdown. Updated dependencies. 1.0.3 Added --help and --version options. Converted write-tests workflow to a skill. 1.0.2 Updated dependencies. Consolidated workflows. 1.0.1 Renamed bin files from tape-six- to tape6- pattern. 1.0.0 The first official release."
     },
     {
-      "id": 11,
+      "id": 12,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Usage",
@@ -103,7 +111,7 @@
       "text": "tape6-puppeteer runs test files in a headless browser via Puppeteer. Each test file gets its own browser context (a separate page and iframe, with isolated cookies and storage) in a headless engine — Chromium by default, or Firefox via --browser."
     },
     {
-      "id": 12,
+      "id": 13,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Usage",
@@ -111,7 +119,7 @@
       "text": "With tests properly configured (see Set-up tests), it can be invoked without arguments: tape6-puppeteer tape6-puppeteer follows the same conventions as tape6 and accepts the same arguments."
     },
     {
-      "id": 13,
+      "id": 14,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Configuring tape6-puppeteer",
@@ -119,7 +127,7 @@
       "text": "tape6-puppeteer supports the same configuration as tape6. Additionally, it supports the following options: --start-server — automatically starts tape6-server before running tests. Without this flag, tape6-server must already be running. The server URL defaults to http://localhost:3000 and can be overridden with --server-url URL (-u), TAPE6SERVERURL, or HOST and PORT environment variables. --browser (-b) — the browser engine to run tests in (default chromium; env TAPE6BROWSER). See Choosing a browser engine. --browsers — fan out over both engines in one invocation (env TAPE6BROWSERS; overrides --browser). See Choosing a browser engine. --h2 — HTTP/2 mode (env TAPE6PROTOCOL=h2). See HTTP/2."
     },
     {
-      "id": 14,
+      "id": 15,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Choosing a browser engine",
@@ -127,7 +135,7 @@
       "text": "Tests run on Chromium by default. Pick another engine with --browser (-b) or the TAPE6BROWSER environment variable — chromium or firefox. The CLI flag overrides the environment variable, which overrides the default. tape6-puppeteer --start-server --browser firefox --flags FO TAPE6BROWSER=firefox tape6-puppeteer --start-server --flags FO Only Chromium is fetched on install. Add Firefox on demand (a run that requests a missing engine fails with an installation hint rather than reporting a false pass): npx puppeteer browsers install firefox # or: npm run browser:all The per-context model, iframe injection, and the control channel are identical across both engines — only the launched browser differs. The user-facing chromium maps to Puppeteer's chrome product; Firefox is driven over WebDriver BiDi. --no-sandbox is applied to Chromium only. For WebKit, use the sibling runner tape-six-playwright; Puppeteer drives only Chromium and Firefox."
     },
     {
-      "id": 15,
+      "id": 16,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Running several engines at once",
@@ -135,7 +143,7 @@
       "text": "--browsers (comma-separated engine names, or all; env TAPE6BROWSERS; overrides --browser) fans the suite out over both engines in one invocation. Each engine runs the full suite sequentially and prints its own summary; a final line gives the per-engine verdict, and the run exits non-zero if any engine fails. An engine that fails to launch records FAIL and the remaining engines still run. tape6-puppeteer --start-server --browsers all --flags FO tape6-puppeteer --start-server --browsers chromium,firefox --flags FO Browser: chromium ♥️ tests: 10, asserts: 24, passed: 24, ... Browser: firefox ♥️ tests: 10, asserts: 24, passed: 24, ... Browsers: chromium PASS, firefox PASS This is the cheap way to catch cross-engine web-platform gaps — an engine missing a spec method (a Web Streams member, say) passes everywhere else and fails only there, which single-engine testing never surfaces."
     },
     {
-      "id": 16,
+      "id": 17,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Server",
@@ -143,7 +151,7 @@
       "text": "tape6-puppeteer requires tape6-server (from tape-six) to serve test files to the browser. If the server is not reachable, the runner prints instructions on how to start it."
     },
     {
-      "id": 17,
+      "id": 18,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "HTTP/2",
@@ -151,7 +159,7 @@
       "text": "tape6-server (tape-six 1.12+) can serve HTTPS with HTTP/2 (HTTP/1.1 is still accepted via ALPN). Opt in with --h2, TAPE6PROTOCOL=h2, or the sticky tape6.server.protocol configuration — the runner mirrors the server's flag > env > config resolution: tape6-puppeteer --h2 --start-server --flags FO tape6-puppeteer -u https://localhost:3000 --flags FO # external h2 server --h2 implies an https: server URL and is passed through to a self-launched server. Certificates are handled automatically: the browser launches with acceptInsecureCerts (covers Chromium over CDP and Firefox over WebDriver BiDi alike), and the runner's own control requests trust TAPE6CERT when set (e.g. an mkcert certificate), else the server's cached auto-generated certificate (nodemodules/.cache/tape6/), else fall back to relaxed verification scoped to those requests only — never process-wide. HTTP/1.1 remains the default: h2 means TLS, and a self-signed certificate blocks service-worker registration even after an interstitial click-through. Opt in per suite for features that require h2 — e.g. fetch() request-body streaming (duplex: 'half'), which Chromium supports over h2/h3 only. The h2 server mode is Node-only; under Bun or Deno the runner starts the server child with node from PATH."
     },
     {
-      "id": 18,
+      "id": 19,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Implementation details",
@@ -159,7 +167,7 @@
       "text": "tape6-puppeteer is the main entry point. It detects the runtime and delegates to tape6-puppeteer-node internally. If needed, tape6-puppeteer-node can be invoked directly to run on Node without the dispatcher. For Bun or Deno, use --self to get the script path: { \"scripts\": { \"test\": \"tape6-puppeteer --start-server --flags FO\", \"test:bun\": \"bun run tape6-puppeteer --self --start-server --flags FO\", \"test:deno\": \"deno run -A tape6-puppeteer --self --start-server --flags FO\" } } Then test in different environments: npm test npm run test:bun npm run test:deno"
     },
     {
-      "id": 19,
+      "id": 20,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Test environment",
@@ -167,7 +175,7 @@
       "text": "Tests run in a real browser (Chromium or Firefox) managed by Puppeteer. Each test file gets its own browser context (page + iframe, with isolated cookies and storage) and full DOM and Web API access. For .js/.mjs files, an importmap is injected from the server. For .html files, the file is loaded directly as the iframe source."
     },
     {
-      "id": 20,
+      "id": 21,
       "page": "Utility-‐-tape6‐puppeteer",
       "title": "Usage",
       "heading": "Stopping in-flight tests (control channel)",

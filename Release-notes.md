@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.2.2 — 2026-07-11
+
+The browser-driver kit adoption: the runner now rides tape-six's shared driver machinery instead of a local copy.
+
+- **Browser-driver kit.** tape-six 1.15.0 hoisted the driver-backed browser machinery into core (`tape-six/driver/`), and this release adopts it — completing for the whole runner what the 1.2.1 `controlFetch` adoption did for the control plane. `src/TestWorker.js` shrinks to the four-member Puppeteer adapter (`supportedBrowsers`, `pageErrorEvent`, `launchBrowser` with the `chromium` → `chrome` product mapping, the Chromium-only `--no-sandbox` switch, launch-level `acceptInsecureCerts`, and the install-remediation hint, `newContext` via `createBrowserContext()`), and `bin/tape6-puppeteer-node.js` becomes a single `runDriverCli(...)` call — about 600 lines of previously-mirrored code now live in core, so future driver fixes arrive via `tape-six` updates. No behavior change: options, environment variables, output, and exit codes are identical.
+- **Typings simplification.** The sidecar is rebuilt on the kit's shipped types: it now just narrows the base's deliberately-`any` driver handles to Puppeteer's `Browser` / `BrowserContext`. The `TestWorkerOptions` interface and the `EventServerReporter | OutputReporter` constructor union are gone — tape-six ≥ 1.14.1 typings made both unnecessary. `ts-check` (strict, `skipLibCheck: false`) and `js-check` stay clean.
+- **Requires `tape-six` 1.15.0+.** The dependency floor moves `^1.14.0` → `^1.15.0` for the driver kit.
+- **Dependency refresh.** TypeScript (dev) crosses the major to `^7.0.2`; `@types/node` `^26.1.1`, `prettier` `^3.9.5`; lockfile regenerated from scratch.
+- **Verification.** Full matrix green (10 tests / 24 asserts each): the two-engine fan-out (Chromium, Firefox over WebDriver BiDi), Chromium × Node/Bun/Deno, and an h2 run exercising the adapter's launch-level insecure-certs path. CLI smoke: `--help` / `--version` / `--self` / `--info` / invalid-engine rejection identical to 1.2.1. `prettier`, `ts-check`, and `js-check` clean.
+
 ## 1.2.1 — 2026-07-05
 
 Readiness-probe fix: server checks are now bounded and name their failures.
